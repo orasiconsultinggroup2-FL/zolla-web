@@ -51,7 +51,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 const res = await fetch('/api/sync-blog');
                 const data = await res.json();
                 const found = data.posts?.find((p: any) => {
-                    const currentSlug = p.slug || p.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '');
+                    const currentSlug = p.slug || p.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '').replace(/-+/g, '-').replace(/(^-|-$)/g, '');
                     return currentSlug === params.slug;
                 });
                 if (found) {

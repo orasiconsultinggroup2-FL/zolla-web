@@ -12,7 +12,7 @@ const CORS_HEADERS = {
 export async function POST(request: Request) {
     try {
         const newPost = await request.json();
-        const slug = newPost.slug || newPost.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '');
+        const slug = newPost.slug || newPost.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '').replace(/-+/g, '-').replace(/(^-|-$)/g, '');
         
         // Inyectar el slug en el objeto si no existe para que se guarde en la DB
         const postToSave = { ...newPost, slug };
