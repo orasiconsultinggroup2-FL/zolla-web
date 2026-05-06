@@ -442,7 +442,7 @@ function BlogSection() {
             if (data.posts) {
                 // Marcamos los posts dinámicos y aseguramos que tengan un slug funcional
                 const identifiedPosts = data.posts.map((p: any) => {
-                    const slug = p.slug || p.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '');
+                    const slug = p.slug || p.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, '-').replace(/[^\w-]/g, '').replace(/-+/g, '-').replace(/(^-|-$)/g, '');
                     return { ...p, slug, isDynamic: true };
                 });
                 setDynamicPosts(identifiedPosts);
